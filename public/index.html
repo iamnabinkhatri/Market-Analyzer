@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="An evidence-based U.S. equity screen.">
+  <title>Market Analyzer</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Market Analyzer home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Market Analyzer</a>
+      <span class="header-tag">MARKET RESEARCH</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">U.S. EQUITIES / DAILY BRIEF</p>
+        <h1>Market outlook<span>.</span></h1>
+        <p class="lede">A five-session screen based on price action, company fundamentals, and recent news.</p>
+      </div>
+      <form id="access">
+        <label for="password">Dashboard password</label>
+        <div class="form-row">
+          <input type="password" id="password" autocomplete="current-password" required>
+          <button type="submit" id="refresh">Load report</button>
+        </div>
+      </form>
+    </section>
+    <section class="status-strip" aria-label="Report summary">
+      <div><span>LAST SCAN · NEW YORK</span><strong id="as-of">—</strong></div>
+      <div><span>PRICE SESSION</span><strong id="price-date">—</strong></div>
+      <div><span>COVERAGE</span><strong id="coverage">—</strong></div>
+      <div><span>REPORT SCHEDULE · UTC</span><strong>12:00 / 00:00</strong></div>
+    </section>
+    <p id="status" role="status" class="status">Enter your password to load the latest report.</p>
+    <div class="dashboard">
+      <section class="panel ranking" aria-labelledby="rank-title">
+        <div class="panel-header"><div><p class="eyebrow">RANKED SCREEN</p><h2 id="rank-title">Top five candidates</h2></div><span class="small-tag">5 SESSIONS</span></div>
+        <div class="ranking-head" aria-hidden="true"><span>#</span><span>Company</span><span>Score</span></div>
+        <div id="ranks"></div>
+      </section>
+      <section class="panel detail" aria-labelledby="detail-title">
+        <div class="panel-header"><div><p class="eyebrow" id="detail-symbol">PRICE &amp; EVIDENCE</p><h2 id="detail-title">Adjusted price history</h2></div><span class="small-tag" id="detail-bias">61 SESSIONS</span></div>
+        <div class="chart" id="chart-shell"><canvas id="chart" hidden role="img"></canvas><p id="chart-empty">Price history appears when a candidate qualifies.</p></div>
+        <dl id="metrics" class="metrics"></dl>
+        <div id="evidence" class="evidence" hidden><h3>Recent headlines</h3><p id="news-caption"></p><ul id="news"></ul></div>
+      </section>
+      <section class="panel discovery" aria-labelledby="discovery-title">
+        <div class="panel-header"><div><p class="eyebrow">ADDITIONAL IDEA</p><h2 id="discovery-title">Discovery candidate</h2></div></div>
+        <div id="discovery"></div>
+      </section>
+    </div>
+    <details class="method" id="exceptions" hidden><summary>Excluded symbols</summary><ul id="skipped"></ul></details>
+    <details class="method">
+      <summary>Scoring methodology and sources</summary>
+      <p>The score targets direction over the next five trading sessions. Bullish starts at +15 and bearish starts at −15. The score has no stated probability or expected return. The model has not been backtested.</p>
+      <p>Price action contributes up to 45 points in either direction through five-session returns and 20-session excess returns versus SPY. News contributes up to 25 points using ticker-level sentiment weighted by relevance and recency. Year-over-year quarterly revenue growth and profit margin contribute up to 30 points. Annualized 20-session volatility subtracts up to 10 points.</p>
+      <p>Each ranked stock needs matching daily prices, recent fundamentals, and at least one qualifying article in the past seven days. The discovery idea is the highest-ranked bullish stock outside the top five.</p>
+      <a href="https://www.alphavantage.co/documentation/" target="_blank" rel="noopener noreferrer">Alpha Vantage data documentation</a>
+    </details>
+    <footer><span>Market Analyzer</span><span>End-of-day data · Market research</span></footer>
+  </main>
+</body>
+</html>

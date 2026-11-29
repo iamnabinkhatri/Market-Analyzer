@@ -1,0 +1,7 @@
+{
+  "name": "market-analyzer",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": { "dev": "node --env-file-if-exists=.env local.js", "test": "node --test" }
+}
